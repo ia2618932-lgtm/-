@@ -1,0 +1,10 @@
+const express=require('express'),session=require('express-session'),multer=require('multer'),path=require('path');
+const app=express(),PORT=process.env.PORT||3000,PASS=process.env.CHAT_PASSWORD;
+if(!PASS) console.warn('Set CHAT_PASSWORD environment variable before deploy.');
+app.use(express.json({limit:'12mb'}));app.use(session({secret:process.env.SESSION_SECRET||'change-this-session-secret',resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:12*60*60*1000}}));
+const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:8*1024*1024}});const messages=[]; // RAM only: cleared on server restart
+const auth=(req,res,next)=>req.session.authenticated?next():res.status(401).json({error:'Unlock the chat first.'});
+app.post('/api/login',(req,res)=>{if(!PASS||String(req.body.password||'')!==PASS)return res.status(401).json({error:'Password does not match.'});req.session.authenticated=true;res.json({ok:true})});
+app.post('/api/logout',(req,res)=>req.session.destroy(()=>res.json({ok:true})));app.get('/api/session',(req,res)=>res.json({authenticated:!!req.session.authenticated}));app.get('/api/messages',auth,(req,res)=>res.json(messages));
+app.post('/api/messages',auth,upload.single('image'),(req,res)=>{const text=String(req.body.text||'').trim();let image=null;if(req.file){const mime=req.file.mimetype||'';if(!['image/png','image/jpeg','image/gif','image/webp'].includes(mime))return res.status(400).json({error:'Use PNG, JPG, GIF or WEBP.'});image=`data:${mime};base64,${req.file.buffer.toString('base64')}`;}if(!text&&!image)return res.status(400).json({error:'Write a message or attach an image.'});const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),text,image,createdAt:new Date().toISOString()};messages.push(m);if(messages.length>300)messages.shift();res.json(m)});
+app.use(express.static(path.join(__dirname,'public')));app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));app.listen(PORT,()=>console.log('Secret Chat listening on '+PORT));
