@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b99bf3">
+  <title>NSO.exe — secret chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="mobile-header">
+      <div class="brand">
+        <span class="brand-icon">♡</span>
+        <div><strong>NSO.exe</strong><small>PRIVATE CHAT SYSTEM</small></div>
+      </div>
+      <span class="live-pill"><i></i> ONLINE</span>
+    </header>
+
+    <main>
+      <section id="home" class="screen home-screen">
+        <div class="window-cap"><span>✿ WELCOME.EXE</span><span>−　□　×</span></div>
+        <div class="hero">
+          <div class="pixel-heart">♡</div>
+          <p class="eyebrow">A LITTLE SECRET PLACE</p>
+          <h1>ひみつのチャット</h1>
+          <p class="subcopy">ここだけの会話を、ここだけの人たちと。<br>URLと共通パスワードでつながろう。</p>
+          <div class="decor-line"><span>✧</span>　♡　✧</div>
+        </div>
+
+        <div class="form-card">
+          <label>YOUR NAME <span>ニックネーム</span>
+            <input id="homeName" maxlength="24" placeholder="なまえを入力..." autocomplete="nickname">
+          </label>
+          <label>PASSWORD <span>共通パスワード</span>
+            <input id="homePassword" type="password" maxlength="128" placeholder="4文字以上" autocomplete="new-password">
+          </label>
+          <button id="createBtn" class="primary">♡　新しい部屋をつくる</button>
+          <div class="separator"><span>OR JOIN A ROOM</span></div>
+          <label>ROOM ID <span>招待された部屋のID</span>
+            <input id="roomId" autocomplete="off" placeholder="部屋IDを入力...">
+          </label>
+          <button id="joinBtn" class="secondary">部屋に入る　↗</button>
+          <p id="homeError" class="error" role="alert"></p>
+        </div>
+        <div class="privacy-note"><span>🔒</span><p>全員が退室すると、部屋とトーク履歴は削除されます。</p></div>
+        <div class="tiny-footer">MADE OF PIXELS & FEELINGS　♡</div>
+      </section>
+
+      <section id="chat" class="screen chat-screen hidden">
+        <div class="chat-titlebar"><span>✿ JINE.exe</span><span>−　□　×</span></div>
+        <div class="chat-intro">
+          <div><p class="eyebrow">YOUR PRIVATE ROOM</p><h1>ひみつのおへや ♡</h1></div>
+          <span id="online" class="online-count">● 1人</span>
+        </div>
+        <div class="invite-card">
+          <div class="invite-heading">INVITATION LINK <span>♡</span></div>
+          <code id="inviteUrl"></code>
+          <button id="copyBtn" class="copy-button">LINKをコピー</button>
+        </div>
+        <div class="secure-caption">🔒 URLと共通パスワードを知っている人だけが参加できます。</div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="sendForm" class="composer">
+          <input id="messageInput" maxlength="1000" autocomplete="off" placeholder="メッセージを入力..." aria-label="メッセージ">
+          <button class="send-button" type="submit" aria-label="送信">➤</button>
+        </form>
+        <button id="leaveBtn" class="leave-button">退室する　♡</button>
+        <p class="delete-note">最後の参加者が退室すると、この部屋と履歴は消えます。</p>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <span class="bottom-icon">♡</span><span>NSO.exe</span><span class="bottom-spacer"></span><span class="day-label">DAY 23　☾</span>
+    </footer>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
